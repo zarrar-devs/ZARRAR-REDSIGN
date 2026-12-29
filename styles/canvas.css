@@ -1,0 +1,10 @@
+/* Ek hi canvas poore site par: same paper colour + same 12 column lines, is liye sections ke beech jor nazar nahi aata.
+   Hero, founder aur reviews ke paas yeh pehle se tha; neeche walon ko bhi de diya. */
+:is(#site .work-stage,#site .sv,body .foot){
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(90deg,rgba(7,7,7,.045) 0 1px,transparent 1px calc(100%/12));
+}
+body .foot{border-top:0}
+/* paper par form ke fields saaf dikhen */
+body .foot :is(.cf-f input,.cf-f textarea,.cf-trigger){background-color:#fff;border-color:rgba(7,7,7,.1)}
+body .foot :is(.cf-f input:focus,.cf-f textarea:focus,.cf-trigger:focus-visible){border-color:var(--ink)}

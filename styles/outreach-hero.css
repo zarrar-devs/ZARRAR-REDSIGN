@@ -1,0 +1,214 @@
+/* /services/outreach — opening screen (.oh-). Ink se shuru, email lagte hi laal. */
+
+/* headline font: Bricolage Grotesque 800 (OFL), sirf Latin, width axis ke saath (21 KB) */
+@font-face{font-family:"Bricolage Display";font-style:normal;font-weight:800;font-stretch:75% 100%;font-display:swap;src:url("/fonts/bricolage-display.woff2") format("woff2")}
+
+.oh{position:relative;height:260vh;height:260svh;background:var(--ink);color:var(--white)}
+.oh-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.oh-flood{position:absolute;inset:0;background:var(--red);clip-path:circle(0 at 50% 50%);pointer-events:none}
+
+/* ── desktop: headline poori chaurai, neeche baayen text, daayen card ── */
+.oh-inner{--card:clamp(320px,27vw,400px);--edge:clamp(16px,2.6vw,40px);
+  position:relative;height:100vh;height:100svh;padding:88px var(--edge) clamp(18px,3.6vh,40px);
+  display:grid;grid-template-columns:minmax(0,1fr) var(--card);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:32px}
+.oh-back{grid-column:1;grid-row:1;justify-self:start;font-size:14px;text-decoration:underline;text-underline-offset:4px;opacity:.75}
+.oh:is([data-step="4"],[data-step="5"]) .oh-back{opacity:1}
+.oh .oh-title{grid-column:1/-1;grid-row:2;align-self:center;margin:0;white-space:nowrap;text-wrap:nowrap;
+  font-family:"Bricolage Display","Bricolage Grotesque Variable",var(--sans);font-weight:800;font-stretch:100%;letter-spacing:-.045em;line-height:.9;
+  font-size:max(48px,min(calc((100vw - 80px) / 6.4),calc((100vw - 500px) / 4.6),calc((100vh - 356px) / 2.75)));
+  font-size:max(48px,min(calc((100vw - 80px) / 6.4),calc((100vw - 500px) / 4.6),calc((100svh - 356px) / 2.75)))}
+.oh-title .oh-w{display:inline-block}
+.oh-bm{display:none}
+
+.oh .oh-lead{grid-column:1;grid-row:3;margin:0 0 18px;max-width:46ch;font:italic 400 clamp(19px,1.6vw,25px)/1.3 var(--serif)}
+/* card ka saya buttons ke upar na aaye */
+.oh-actions{position:relative;z-index:1;grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;gap:10px}
+.og .oh-actions .og-btn{padding:15px 26px}
+.og .oh-actions .oh-main{transition:background .35s,color .35s,border-color .35s}
+.og .oh:is([data-step="4"],[data-step="5"]) .oh-main{background:var(--white);border-color:var(--white);color:var(--ink)}
+.og .oh:is([data-step="4"],[data-step="5"]) .oh-actions .og-ghost{border-color:#fff}
+.og .oh:is([data-step="4"],[data-step="5"]) .oh-actions .og-ghost:hover{background:var(--white);color:var(--ink)}
+.og .oh:is([data-step="4"],[data-step="5"]) .oh-main:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+@media (min-width:700px) and (min-height:521px) and (max-height:720px) and (orientation:landscape){
+  .oh-inner{padding-top:80px;padding-bottom:18px}
+  .oh .oh-lead{font-size:18px;margin-bottom:12px}
+  .og .oh-actions .og-btn{padding:13px 24px}
+  .oh .oh-title{font-size:max(48px,min(calc((100vw - 500px) / 4.6),calc((100svh - 310px) / 2.75)))}
+}
+
+/* chhoti leti screen (tablet/chhoti window): headline ko card ke saath bara rakho */
+@media (min-width:700px) and (max-width:1023px) and (min-height:521px) and (orientation:landscape){
+  .oh .oh-title{font-size:max(48px,min(calc((100vw - 420px) / 4.25),calc((100svh - 356px) / 2.75)))}
+}
+@media (min-width:700px) and (max-width:1023px) and (min-height:521px) and (max-height:720px) and (orientation:landscape){
+  .oh .oh-title{font-size:max(48px,min(calc((100vw - 420px) / 4.25),calc((100svh - 310px) / 2.75)))}
+}
+
+/* ── "not" → "now" ── */
+.oh-title span{position:relative}
+.oh-title .oh-not{display:inline-block;cursor:pointer}
+.oh-title .oh-no{display:inline-block}
+.oh-title .oh-flip{display:inline-block;perspective:600px}
+.oh-title .oh-t,.oh-title .oh-wob{display:inline-block;transform-origin:50% 62%}
+.oh-title .oh-wch{position:absolute;left:0;top:0;display:block;transform-origin:50% 62%;visibility:hidden}
+.oh-wch::after{content:"w"}
+.oh-title .oh-heard,.oh-title .oh-you,.oh-title .oh-yet,.oh-title .oh-dot{display:inline-block}
+.oh-title .oh-yet{transform-origin:0 60%}
+.oh-strike{position:absolute;left:-4%;top:47%;width:108%;height:.2em;fill:var(--ink);clip-path:inset(0 100% 0 0);overflow:visible}
+/* shuru mein t thora dhila hai: ishara ke ye badal sakta hai */
+.oh[data-step="0"] .oh-wob{animation:oh-wob 4.6s 2.4s infinite}
+@keyframes oh-wob{0%,70%,100%{transform:none}76%{transform:rotate(16deg) translateY(.02em)}82%{transform:rotate(-9deg)}88%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
+
+/* ── card: agla client ── */
+.oh-card{grid-column:2;grid-row:2/5;align-self:end;position:relative;display:grid;gap:14px;padding:18px;border-radius:24px;background:var(--white);color:var(--ink);box-shadow:0 40px 90px -30px #000c}
+.oh-card header{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"ava name status" "ava role role";column-gap:12px;align-items:center}
+.oh-ava{grid-area:ava;position:relative;display:grid;width:44px;height:44px;border-radius:50%;background:#e9e7e2;overflow:hidden}
+.oh-ava i{grid-area:1/1;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px}
+.oh-q{font-size:20px!important;color:#77756f}
+.oh-init{background:var(--ink);color:#fff;opacity:0}
+.oh-name,.oh-to,.oh-sub{position:relative;justify-self:start}
+.oh-name{grid-area:name;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.oh-role{grid-area:role;font-size:13px;color:#66645e}
+.oh-status{grid-area:status;justify-self:end;padding:6px 10px;border-radius:99px;background:#eceae5;font-size:12px;font-weight:600;white-space:nowrap;animation:oh-pop .45s var(--ease)}
+.oh[data-step="4"] .oh-status{background:var(--ink);color:#fff}
+.oh[data-step="5"] .oh-status{background:var(--red);color:#fff}
+@keyframes oh-pop{from{opacity:0;transform:translateY(7px)}}
+/* jo abhi pata nahi woh kala dhaka hua; research se khulta hai */
+.oh-bar{position:absolute;inset:-1px -5px -2px;border-radius:4px;background:var(--ink);transform-origin:100% 50%}
+/* email aur subject: marker patti; text patti hatne ke saath nazar aata hai */
+.oh-x{display:block;clip-path:inset(0 100% 0 0)}
+.oh-bar-mail{inset:0;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) 0 .2em/100% .76em no-repeat}
+/* subject ki patti usi text ki na-nazar copy hai, is liye har line par bilkul text jitni lambi */
+.oh-bar-sub{inset:0;background:none;font-style:normal}
+.oh-bar-sub>span{background:linear-gradient(var(--ink),var(--ink)) 0 50%/100% .74em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.oh-sub .oh-bar-sub>span,.oh-sub .oh-bar-sub em{color:transparent}
+.oh-body{display:grid;border-top:1px solid #0001;padding-top:14px}
+.oh-draft,.oh-reply{grid-area:1/1;display:grid;gap:6px;align-content:center}
+.oh-to{font-size:13px;color:#66645e}
+.oh-sub{font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.025em;width:13.6em;max-width:100%;text-wrap:balance}
+.oh-sub em{font-style:normal;font-weight:500;color:#77756f}
+.oh-reply{visibility:hidden;opacity:0;transform-origin:0 100%;padding:12px 16px;border-radius:18px 18px 18px 4px;background:var(--ink);color:#fff}
+.oh-reply b{font:italic 400 clamp(24px,2vw,30px)/1.1 var(--serif)}
+.oh-reply span{font-size:12.5px;opacity:.7}
+
+/* ── slide to send ── */
+.oh .oh-slide{position:relative;display:block;width:100%;height:56px;padding:0;border:0;border-radius:99px;background:#eceae5;color:var(--ink);overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.oh-fill{position:absolute;inset:0;border-radius:99px;background:var(--ink);opacity:0;transform:translateX(-101%)}
+.oh-knob{position:absolute;left:5px;top:5px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 6px 16px #e5131d66}
+.oh-knob svg{width:22px;height:22px}
+.oh-hint,.oh-done{position:absolute;inset:0;display:grid;place-items:center;padding:0 52px;font:600 15px var(--sans)}
+.oh-hint>span{background:linear-gradient(100deg,#4d4b46 38%,#a5a29a 50%,#4d4b46 62%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:oh-shine 2.6s linear infinite}
+@keyframes oh-shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.oh-done{color:#fff;opacity:0;transition:opacity .3s}
+.oh:is([data-step="4"],[data-step="5"]) .oh-done{opacity:1}
+.oh:is([data-step="4"],[data-step="5"]) .oh-slide{cursor:default}
+
+/* udti hui email */
+.oh-mail{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;z-index:3}
+.oh-mail svg{position:absolute;width:clamp(64px,7vw,104px);height:clamp(64px,7vw,104px);translate:-50% -50%;fill:var(--red);stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 14px 24px #0009)}
+.oh-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.oh :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.oh .oh-card :focus-visible{outline-color:var(--ink);outline-offset:2px}
+
+/* nav CTA laal par safed */
+.zn .zn-cta{transition:background .35s,color .35s,box-shadow .35s}
+html.oh-red .zn .zn-cta{background:#fff;color:var(--ink);box-shadow:none}
+
+/* ── phone aur seedhi (portrait) screen: apni alag layout, lambi condensed type, card angoothe ke paas ── */
+@media (max-width:699px),(orientation:portrait){
+  .oh{height:240vh;height:240svh}
+  .oh-inner{--edge:16px;display:flex;flex-direction:column;padding:80px var(--edge) max(10px,env(safe-area-inset-bottom))}
+  .oh-back{display:none}
+  .oh .oh-title{align-self:stretch;font-stretch:88%;letter-spacing:-.032em;line-height:.9;margin:auto 0 0;padding-bottom:.13em;
+    font-size:clamp(42px,min(calc((100vw - 32px) / 5.4),calc((100vh - 340px) / 3.7)),72px);
+    font-size:clamp(42px,min(calc((100vw - 32px) / 5.4),calc((100svh - 340px) / 3.7)),72px)}
+  .oh-bm{display:inline}
+  .oh-bd{display:none}
+  .oh .oh-lead{margin:0 0 12px;max-width:34ch;font-size:18px;line-height:1.22}
+  .oh-lead span{display:none}
+  .oh-card{align-self:stretch;gap:10px;padding:14px;border-radius:22px;max-width:560px;margin-top:auto}
+  .oh-to{display:none}
+  .oh-body{padding-top:10px;min-height:68px}
+  .oh-sub{font-size:17px}
+  .oh-reply{gap:2px;padding:9px 14px}
+  .oh-reply b{font-size:23px}
+  .oh-reply span{font-size:12px}
+  .oh-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-width:560px}
+  .og .oh-actions .og-btn{padding:0 8px;height:48px;display:grid;place-items:center;font-size:14.5px;text-align:center}
+}
+/* phone: card chhota, email/reply uske upar message-bubble ki tarah aata hai (lead ki jagah) */
+@media (max-width:699px) and (orientation:portrait){
+  .oh .oh-lead{font-size:16px;margin:8px 0 12px}
+  .oh:not([data-step="0"]) .oh-lead{transition:opacity .3s,visibility .3s}
+  .oh-card{gap:8px;padding:10px;border-radius:18px;box-shadow:0 18px 36px -22px #000a}
+  .oh-card header{grid-template-columns:36px minmax(0,1fr) auto;column-gap:10px}
+  .oh-ava{width:36px;height:36px}
+  .oh-ava i{font-size:13px}
+  .oh-q{font-size:17px!important}
+  .oh-name{font-size:15px}
+  .oh-role{font-size:12px}
+  .oh-status{font-size:11px;padding:5px 9px}
+  .oh .oh-slide{height:46px}
+  .oh-knob{width:36px;height:36px}
+  .oh-knob svg{width:18px;height:18px}
+  .oh-hint,.oh-done{padding:0 44px;font-size:14px}
+  .oh-sub{font-size:15px}
+  .oh-reply b{font-size:20px}
+  .og .oh-actions .og-btn{height:44px;font-size:13.5px}
+  .oh-body{position:absolute;left:0;right:0;bottom:calc(100% + 8px);min-height:0;padding:12px 14px;border:0;border-radius:18px 18px 18px 6px;background:var(--white);box-shadow:0 18px 40px -16px #000b;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s,visibility .3s,translate .4s var(--ease)}
+  .oh-reply{margin:-12px -14px;padding:10px 16px;border-radius:inherit}
+  .oh:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .oh-body{opacity:1;visibility:visible;translate:none}
+  .oh:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .oh-lead{opacity:0;visibility:hidden}
+}
+/* tablet seedha: headline poori chaurai, neeche baayen text aur buttons, daayen card */
+@media (min-width:700px) and (orientation:portrait){
+  .oh-inner{--edge:40px;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,46%);grid-template-rows:minmax(0,1fr) auto auto;column-gap:24px;padding-top:110px;padding-bottom:40px}
+  .oh .oh-title{--fit:1;grid-column:1/-1;grid-row:1;align-self:center;min-width:0;margin:0;font-stretch:75%;line-height:.89;--fs:min(calc((100vw - 80px) / 3.25),calc((100svh - 470px) / 3.69));font-size:var(--fs)}
+  .oh .oh-lead{grid-column:1;grid-row:2;align-self:end;margin-bottom:18px;font-size:clamp(20px,2.7vw,28px);line-height:1.28}
+  .oh-lead span{display:inline}
+  .oh-actions{grid-column:1;grid-row:3;align-self:end;margin:0}
+  .oh-card{grid-column:2;grid-row:2/4;align-self:end;margin:0}
+  .oh-to{display:block}
+}
+/* tablet: naye Chrome/Safari width pehli paint par CSS se hi nikal lete hain (load par lafz nahi hilte).
+   Component ka fitTitle yehi hisab sab browsers ke liye dobara lagata hai; dono ke number ek jaise rakhein. */
+@supports (font-stretch:calc(10px / 1px * 1%)){
+  @media (min-width:700px) and (orientation:portrait){
+    .oh .oh-title{font-stretch:clamp(75%,calc((75 + 20.78 * ((100cqw - 2px) / var(--fs) - 3.235)) * 1%),100%)}
+  }
+}
+/* bohat chhoti seedhi screen: text ko jagah dene ke liye lead chhupao */
+@media (max-height:600px) and (min-height:521px) and (orientation:portrait){
+  .oh .oh-lead{display:none}
+  .oh .oh-title{margin-bottom:auto;font-size:clamp(40px,min(calc((100vw - 32px) / 5.4),calc((100svh - 292px) / 3.7)),72px)}
+  .oh-card{margin-top:0}
+  .oh-card .oh-body{top:3px;bottom:auto;left:5px;right:5px;height:48px;padding:5px 12px;z-index:2;box-shadow:none}
+  .oh-card .oh-sub{font-size:14px}
+  .oh-card .oh-reply{margin:-5px -12px;padding-block:3px}
+  .oh-card .oh-reply b{font-size:18px}
+  .oh-card .oh-reply span{font-size:11px}
+}
+
+/* ── still: reduced motion ya leti hui chhoti screen → koi pin nahi ── */
+@media (prefers-reduced-motion:reduce),(max-height:520px){
+  .oh,.oh.oh{height:auto}
+  .oh-stage{position:relative;height:auto}
+  .oh-inner{height:auto;min-height:100vh;min-height:100svh}
+  .oh .oh-wob,.oh-hint>span{animation:none}
+  .oh-status{animation:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .oh-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,40%);grid-template-rows:1fr auto auto;column-gap:20px;padding:76px 20px 20px}
+  .oh-back,.oh .oh-lead{display:none}
+  .oh .oh-title{--fit:0;grid-column:1;grid-row:1/3;align-self:center;margin:0;padding:0 0 .12em;font-stretch:75%;font-size:min(calc(46vw / 5.1),calc((100svh - 200px) / 2.82));line-height:.9}
+  .oh-bm{display:none}.oh-bd{display:inline}
+  .oh-card{grid-column:2;grid-row:1/4;align-self:center}
+  .oh-actions{grid-column:1;grid-row:3;margin:14px 0 0;display:flex}
+}
+@media (max-width:340px){
+  .og .oh-actions .og-btn{font-size:13px}
+  .oh-status{font-size:11px;padding:5px 8px}
+  .oh-role{font-size:12px}
+}

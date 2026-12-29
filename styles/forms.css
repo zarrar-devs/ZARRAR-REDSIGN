@@ -1,0 +1,90 @@
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:clamp(40px,6vw,88px) var(--pad) 0}
+.cf-wide{grid-column:1/-1}
+.cf-f{position:relative;display:block}
+.cf-f input,.cf-f textarea,.cf-trigger{width:100%;border:1.5px solid transparent;border-radius:14px;background:#f3f1ed;color:var(--ink);font:500 16px/1.4 var(--sans);outline:0;transition:background .3s,border-color .3s,box-shadow .3s}
+.cf-f input,.cf-f textarea{padding:25px 16px 9px}
+.cf-f textarea{resize:vertical;min-height:112px}
+.cf-f span{position:absolute;left:17px;top:18px;color:#07070799;pointer-events:none;transform-origin:0 0;transition:transform .35s var(--ease),color .3s}
+.cf-f :focus~span,.cf-f :not(:placeholder-shown)~span{transform:translateY(-11px) scale(.76)}
+.cf-f input:focus,.cf-f textarea:focus,.cf-trigger:focus-visible,.cf-select.is-open .cf-trigger{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(229,19,29,.12)}
+.cf-trigger{display:flex;justify-content:space-between;align-items:center;padding:17px 18px 17px 16px;text-align:left;cursor:pointer}
+.cf-trigger i,.zn-drop i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .35s var(--ease)}
+.cf-select.is-open .cf-trigger i{transform:rotate(225deg)}
+.cf-select.is-missing .cf-trigger{border-color:var(--red)}
+.cf-list{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility .4s}
+.cf-select.is-open .cf-list{grid-template-rows:1fr;visibility:visible}
+.cf-list>div{overflow:hidden;min-height:0}
+.cf-list button{display:block;width:100%;margin-top:4px;padding:12px 16px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer;transition:background .25s,padding .3s var(--ease)}
+.cf-list button:hover,.cf-list button:focus-visible{background:#f3f1ed;padding-left:22px}
+.cf-list button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cf-select p,.cf-err{margin:8px 0 0;font-size:14px;color:var(--red)}
+.cf-send{display:flex;justify-content:center;align-items:center;gap:10px;height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 16px var(--sans);cursor:pointer;transition:background .3s,transform .2s}
+.cf-send:hover{background:var(--red)}
+.cf-send:active{transform:scale(.98)}
+.cf-send:disabled{cursor:wait;opacity:.75}
+.cf-send i{width:16px;height:16px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:cf-spin .7s linear infinite}
+.cf .cf-trap{position:absolute;left:-9999px;width:1px;height:1px}
+.cf-done{display:grid;justify-items:center;text-align:center;gap:18px;padding:24px 0;animation:cf-in .5s var(--ease)}
+.cf-done svg{width:72px;height:72px;fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cf-done svg *{stroke-dasharray:160;stroke-dashoffset:160;animation:cf-draw .9s var(--ease) forwards}
+.cf-done path{animation-delay:.35s!important}
+.cf-done h3{margin:0;max-width:18ch;font-size:clamp(22px,2.6vw,32px);line-height:1.2;text-wrap:balance}
+
+.talk{width:min(580px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);overscroll-behavior:contain}
+.talk[open]{animation:cf-in .45s var(--ease)}
+.talk::backdrop{background:rgba(7,7,7,.6);backdrop-filter:blur(8px)}
+.talk-box{position:relative;padding:clamp(20px,5vw,40px)}
+.talk h2{margin:0 44px 8px 0;font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.035em}
+.talk-box>p{margin:0 0 22px;color:#070707a8}
+.talk .cf{margin:0}
+.talk-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#f3f1ed;font-size:24px;line-height:1;cursor:pointer;transition:transform .35s var(--ease)}
+.talk-x:hover{transform:rotate(90deg)}
+html.has-cursor:not(.is-loading) dialog.talk, html.has-cursor:not(.is-loading) dialog.talk *{cursor:auto!important}
+html.has-cursor:not(.is-loading) dialog.talk :is(button,a){cursor:pointer!important}
+html.has-cursor:not(.is-loading) dialog.talk :is(input,textarea){cursor:text!important}
+@media (max-width:560px){.cf{grid-template-columns:1fr}}
+@keyframes cf-spin{to{transform:rotate(360deg)}}
+@keyframes cf-in{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@keyframes cf-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.talk[open],.cf-done,.cf-done svg *{animation-duration:.01s;animation-delay:0s!important}}
+
+/* success screen: form ke 2 columns yahan nahi chahiye */
+.cf.cf-done{grid-template-columns:1fr;padding:24px 0 8px}
+.talk-box:has(.cf-done)>p{display:none}
+
+/* ───── footer contact: form + live preview ───── */
+.fc{padding:clamp(72px,9vw,140px) var(--pad) 0}
+.fc .foot-lede{max-width:22ch;margin:0 0 clamp(32px,4vw,64px)}
+.fc-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.fc-grid>.cf{margin:0;max-width:none;align-content:start}
+.fc-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fc-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(20px,2.6vw,36px);border-radius:24px;color:#fff;background:radial-gradient(120% 90% at 100% 0,rgba(229,19,29,.5),transparent 60%),var(--ink)}
+.fc-search{display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500}
+.fc-search svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.fc-search span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fc-search i{flex:none;width:2px;height:18px;margin-left:-7px;background:var(--red);animation:fc-blink 1s steps(1) infinite}
+.fc-hit{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.fc-hit>b{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);font-size:22px}
+.fc-hit div{display:grid;min-width:0}
+.fc-hit strong{font-size:18px;overflow-wrap:anywhere}
+.fc-hit small{font-size:14px;opacity:.75;animation:cf-in .45s var(--ease)}
+.fc-ghost{display:grid;gap:10px;padding:0 16px}
+.fc-ghost i{height:9px;border-radius:9px;background:rgba(255,255,255,.14)}
+.fc-ghost i:last-child{width:62%}
+.fc-card p{margin:8px 0 0;font:400 clamp(24px,2.4vw,36px)/1.1 var(--display);text-transform:uppercase}
+.fc-mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 14px 14px 22px;border-radius:20px;background:#fff;border:1px solid rgba(7,7,7,.1)}
+.fc-mail>div{display:grid;flex:1;min-width:150px}
+.fc-mail small{font-size:13px;color:#07070799}
+.fc-mail a{font-weight:600;font-size:clamp(17px,1.6vw,21px);overflow-wrap:anywhere}
+.fc-mail>button,.fc-soc{display:grid;place-items:center;height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(7,7,7,.16);background:none;color:var(--ink);font:600 14px var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.fc-soc{padding:0}
+.fc-soc svg{width:18px;height:18px}
+.fc-mail>button:hover,.fc-soc:hover{background:var(--ink);color:#fff}
+@keyframes fc-blink{50%{opacity:0}}
+@media (max-width:900px){.fc-grid{grid-template-columns:minmax(0,1fr)}}
+.fc .foot-lede{max-width:none;font-size:clamp(30px,5vw,82px);text-wrap:balance}
+@media (min-width:901px){
+  .fc-grid>.cf{align-content:stretch;grid-template-rows:auto auto 1fr auto}
+  .fc-grid>.cf textarea{height:100%}
+  .fc-grid>.cf-done{grid-template-rows:none;align-content:center}
+}
