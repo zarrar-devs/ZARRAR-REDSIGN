@@ -71,7 +71,7 @@ export default function PersonalSite({ s, ready }) {
         ))}
         <div className="ps-hero-in">
           <h1>
-            <span className="ps-line">No website</span>
+            <span className="ps-line">No website</span>{' '}
             <span className="ps-line">kills your credibility.</span>
           </h1>
           <p>Founders, CEOs and authors: people search your name before they reply. Give them something worth finding.</p>

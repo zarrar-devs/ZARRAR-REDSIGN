@@ -215,7 +215,7 @@ export default function Founder() {
         <div className="fd-copy">
           <p className="fd-line fd-title"><span>Founder of {SITE.brand}</span></p>
           <h2 className="fd-name" id="founder-name">
-            {FOUNDER.name.split(' ').map((w, i) => <span className="fd-line" key={i}><span>{w}</span></span>)}
+            {FOUNDER.name.split(' ').map((w, i) => <span className="fd-line" key={i}><span>{w}{' '}</span></span>)}
           </h2>
           <p className="fd-bio">{FOUNDER.bio}</p>
           <dl className="fd-facts">

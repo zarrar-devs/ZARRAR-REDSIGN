@@ -71,7 +71,7 @@ export default function OutreachPage({ s, ready }) {
       <i className="og-progress" aria-hidden="true" />
       <OutreachHero ready={ready} />
 
-      <div className="og-ticker" aria-label={`We reach ${BUYERS.join(', ')}`}>
+      <div className="og-ticker" role="group" aria-label={`We reach ${BUYERS.join(', ')}`}>
         <div aria-hidden="true">{[...BUYERS, ...BUYERS].map((b, i) => <span key={i}>{b}</span>)}</div>
       </div>
 

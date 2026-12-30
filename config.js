@@ -5,6 +5,7 @@
 
 export const SITE = {
   brand: 'ZARRAR',
+  url: 'https://zarrar.co', // canonical, sitemap aur share links isi domain se bante hain
   year: new Date().getFullYear(),
   email: 'luna@zarrar.co',
   form: 'https://formspree.io/f/mjyrpdoo', // ← contact form
@@ -207,6 +208,9 @@ export const SERVICES = {
       id: 'linkedin',
       title: 'LinkedIn growth',
       tagline: 'A profile and presence that builds authority.',
+      ogImage: '/og-linkedin.jpg', // WhatsApp / LinkedIn preview image (1200x630)
+      seoTitle: 'LinkedIn growth for founders and experts', // sirf Google / link preview
+      seoDescription: 'We rewrite your LinkedIn profile, turn your experience into posts you approve and start conversations with people who can hire you.',
       outcome: 'Authority',
       art: 'linkedin',
       img: '/services/lead-generation.webp', // hover image (3:2, 1080x720)
@@ -250,6 +254,9 @@ export const SERVICES = {
       id: 'outreach',
       title: 'Cold outreach',
       tagline: 'Targeted outreach that starts real conversations.',
+      ogImage: '/og-outreach.jpg', // WhatsApp / LinkedIn preview image (1200x630)
+      seoTitle: 'Cold email outreach for coaches and consultants', // sirf Google / link preview
+      seoDescription: 'We research the people who can hire you, verify their emails and write short cold emails you approve, then handle replies until they become calls.',
       outcome: 'Client pipeline',
       art: 'outreach',
       img: '/services/cold-email.webp', // hover image (3:2, 1080x720)

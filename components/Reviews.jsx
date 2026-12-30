@@ -68,7 +68,7 @@ export default function Reviews() {
 
           <h2 className="rev-h" id="rev-h" data-inview style={{ '--d': '.06s' }}>
             {REVIEWS.title.map((w, i) => (
-              <span key={w} className="rev-w">{w}{i === REVIEWS.title.length - 1 && <em>.</em>}</span>
+              <span key={w} className="rev-w">{w}{i === REVIEWS.title.length - 1 ? <em>.</em> : <span style={{ fontSize: 0, letterSpacing: 0 }}> </span>}</span>
             ))}
           </h2>
 

@@ -18,13 +18,32 @@ import '../styles/canvas.css'
 import '../components/Loader/Loader.css'
 import '../styles/mobile.css'
 import Shell from '../components/Shell.jsx'
+import JsonLd from '../components/JsonLd.jsx'
+import { FOUNDER, SITE, SOCIALS } from '../config.js'
+import { abs, pageMeta } from '../lib/seo.js'
 
 const title = 'ZARRAR — We build your digital footprint, client pipeline and authority'
 const description = 'ZARRAR builds websites that make founders and experts easy to find, easy to trust and easy to choose.'
 export const metadata = {
-  title, description,
-  openGraph: { title: 'ZARRAR — Websites that get you chosen', description, type: 'website' },
-  icons: { icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070707'/%3E%3Cpath d='M18 20h28v5L26 41h20v5H18v-5l20-16H18z' fill='%23fff'/%3E%3Ccircle cx='48' cy='47' r='4' fill='%23e5131d'/%3E%3C/svg%3E" },
+  metadataBase: new URL(SITE.url),
+  applicationName: SITE.brand,
+  ...pageMeta({ title, shareTitle: 'ZARRAR — Websites that get you chosen', description, path: '/' }),
+  alternates: undefined, // canonical har page khud deta hai (404 par nahi chahiye)
+  robots: undefined, // 404 par Next khud noindex lagata hai
+}
+
+const orgId = abs('/#organization')
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': orgId, name: SITE.brand, url: abs('/'), logo: abs('/icon-512.png'),
+      email: SITE.email, description,
+      founder: { '@id': abs('/about#founder') },
+    },
+    { '@type': 'Person', '@id': abs('/about#founder'), name: FOUNDER.name, jobTitle: FOUNDER.role, url: abs('/about'), sameAs: SOCIALS.filter((x) => x.name === 'linkedin' && x.href).map((x) => x.href), worksFor: { '@id': orgId } },
+    { '@type': 'WebSite', '@id': abs('/#website'), name: SITE.brand, alternateName: 'zarrar.co', url: abs('/'), inLanguage: 'en', publisher: { '@id': orgId } },
+  ],
 }
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#070707' }
 
@@ -34,7 +53,7 @@ export default function RootLayout({ children }) {
       <head>
         <style>{'html.is-loading,html.is-loading body{background:#070707}'}</style>
       </head>
-      <body><Shell>{children}</Shell></body>
+      <body><JsonLd data={schema} /><Shell>{children}</Shell></body>
     </html>
   )
 }

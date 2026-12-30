@@ -44,7 +44,7 @@ export default function Headline({ cur, prev, entered }) {
         {[...lead].map((ch, k) => (
           <span key={k} className="ch" style={{ '--i': k }}>{ch === ' ' ? '\u00A0' : ch}</span>
         ))}
-      </span>
+      </span>{' '}
 
       <span className="hl-l2" aria-hidden="true">
         <span className="tiles">
@@ -58,14 +58,14 @@ export default function Headline({ cur, prev, entered }) {
             <span key={it.text} className="phrase" data-state={stateOf(i)}>
               {[...it.text].map((ch, k) => (
                 <span key={k} className="ch" style={{ '--i': k }}>{ch === ' ' ? '\u00A0' : ch}</span>
-              ))}
+              ))}{' '}
             </span>
           ))}
         </span>
 
         {/* sirf width naapne ke liye */}
         <span className="pmeasure" ref={measure}>
-          {items.map((it) => <span key={it.text}>{it.text}</span>)}
+          {items.map((it) => <span key={it.text} data-t={it.text} />)}
         </span>
       </span>
     </h1>
