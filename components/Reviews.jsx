@@ -60,8 +60,6 @@ export default function Reviews() {
     return () => { off(); removeEventListener('resize', measure) }
   }, [n])
 
-  if (n === 0) return null
-
   return (
     <section className="rev" id="reviews" aria-labelledby="rev-h">
       <div className="rev-wrap">

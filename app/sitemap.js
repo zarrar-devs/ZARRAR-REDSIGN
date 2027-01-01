@@ -1,12 +1,8 @@
-import { SERVICES, SITE } from '../config.js';
+import { absoluteUrl } from '../lib/seo.js'
+import { SERVICES } from '../config.js'
 
-// Only canonical, indexable URLs belong in this sitemap.
+// Only canonical, indexable pages. Do not include retired URLs or preview hosts.
 export default function sitemap() {
-  return [
-    { url: `${SITE.url}/` },
-    { url: `${SITE.url}/about` },
-    ...SERVICES.items.map((service) => ({
-      url: `${SITE.url}/services/${service.id}`,
-    })),
-  ];
+  return ['/', '/about', ...SERVICES.items.map(s => `/services/${s.id}`)]
+    .map(path => ({ url: absoluteUrl(path) }))
 }

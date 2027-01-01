@@ -35,7 +35,7 @@ export default function AboutPage() {
       <section className={`ab-hero${ready ? ' is-ready' : ''}`} data-dark>
         <div className="ab-hero-in ab-dim" aria-hidden="true">{head}</div>
         <div className="ab-light">
-          <h1 className="ab-sr">About ZARRAR and its founder, {FOUNDER.name}</h1>
+          <h1 className="ab-sr">{FOUNDER.statement}</h1>
           <div className="ab-hero-in">{head}</div>
         </div>
       </section>

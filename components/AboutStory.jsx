@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ABOUT, FOUNDER, SITE } from '../config.js'
 
-/* "Why ZARRAR exists" — teen chapters, aur saath ek search result jo kahani dikhata hai:
+/* "Why I started ZARRAR" — teen chapters, aur saath ek search result jo kahani dikhata hai:
    0 = achha banda sab se neeche, 1 = us ka kaam nazar aata hai, 2 = wo upar aa jata hai.
    Ye sirf misaal hai, kisi asli search ya client ki nahi. */
 const ROWS = [
@@ -40,6 +40,7 @@ export default function AboutStory() {
   const s = ABOUT.story
   const [step, setStep] = useState(0)
   const list = useRef(null)
+  const first = FOUNDER.name.split(' ')[0]
 
   useEffect(() => {
     /* jo chapter screen ke beech mein ho, wahi active */
@@ -59,9 +60,7 @@ export default function AboutStory() {
           <p>{s.lead}</p>
         </div>
         <figure>
-          <div className="ab-disc ab-disc-monogram" role="img" aria-label={`Initials SA, representing ${FOUNDER.name}`}>
-            <span>SA</span>
-          </div>
+          <div className="ab-disc"><img src={FOUNDER.cutout || FOUNDER.photo} alt={FOUNDER.alt} /></div>
           <figcaption><b>{FOUNDER.name}</b>{FOUNDER.role}, {SITE.brand}</figcaption>
         </figure>
       </header>
@@ -81,7 +80,7 @@ export default function AboutStory() {
 
       <blockquote>
         <p>{s.promise}</p>
-        <footer className="ab-sign">{SITE.brand}</footer>
+        <footer className="ab-sign">{first}</footer>
       </blockquote>
     </section>
   )

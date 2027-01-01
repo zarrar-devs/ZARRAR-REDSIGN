@@ -120,11 +120,3 @@
 .no-cutout .fd-stage{--ph:min(66svh,54vw);--pw:calc(var(--ph)*.8);--D:calc(var(--pw)*1.06);--db:calc(var(--pad)*1.6 + var(--ph)*.1)}
 .no-cutout .fd-person{bottom:calc(var(--pad)*1.6)}
 .no-cutout .fd-img{object-fit:cover;border-radius:24px;box-shadow:0 50px 80px -40px rgba(7,7,7,.55)}
-
-/* Text-only founder mark until an authentic founder portrait is supplied. */
-.fd-monogram{
-  display:grid;place-items:center;width:100%;height:100%;border-radius:24px;
-  background:linear-gradient(145deg,#e5131d,#8f0c13 72%,#59080d);color:#fff;
-  font-family:'Bricolage Grotesque Variable',var(--sans);font-size:clamp(100px,18vw,280px);
-  font-weight:700;letter-spacing:-.09em;box-shadow:0 50px 80px -40px rgba(7,7,7,.55);user-select:none;
-}

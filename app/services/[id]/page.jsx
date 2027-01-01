@@ -1,75 +1,34 @@
 import { notFound } from 'next/navigation'
 import ServiceRoute from '../../../components/ServiceRoute.jsx'
-import { SERVICES, SITE } from '../../../config.js'
+import { SERVICES } from '../../../config.js'
+import { pageMetadata } from '../../../lib/seo.js'
 
 const find = (id) => SERVICES.items.find((s) => s.id === id)
-
+export const dynamicParams = false
 export const generateStaticParams = () => SERVICES.items.map((s) => ({ id: s.id }))
 
+const seo = {
+  linkedin: {
+    title: 'LinkedIn Management & Growth | ZARRAR',
+    description: 'Build authority on LinkedIn with profile optimisation, content creation, publishing and engagement tailored to founders and experts.',
+  },
+  portfolio: {
+    title: 'Personal Website Design for Founders & Experts | ZARRAR',
+    description: 'Explore ZARRAR’s personal website design for founders, CEOs and authors. Bring your story, work and proof together on your own domain.',
+  },
+  outreach: {
+    title: 'B2B Cold Email Outreach & Lead Generation | ZARRAR',
+    description: 'Build a targeted client pipeline with researched prospects, personalised cold email sequences, follow-ups and reply handling.',
+  },
+}
 export async function generateMetadata({ params }) {
   const { id } = await params
-  const service = find(id)
-  if (!service) return {}
-
-  const title = service.seoTitle || service.title
-  const description = service.seoDescription || service.tagline
-  const canonical = `${SITE.url}/services/${service.id}`
-  const images = [{
-    url: service.ogImage || '/og-personal.jpg',
-    width: 1200,
-    height: 630,
-    alt: `ZARRAR ${service.title} service`,
-  }]
-
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      type: 'website',
-      siteName: SITE.brand,
-      locale: 'en_GB',
-      title: `${title} | ZARRAR`,
-      description,
-      url: canonical,
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | ZARRAR`,
-      description,
-      images: images.map((image) => image.url),
-    },
-  }
+  const s = find(id)
+  if (!s) notFound()
+  return pageMetadata({ path: `/services/${id}`, ...seo[id], image: s.ogImage })
 }
-
 export default async function Page({ params }) {
   const { id } = await params
-  const service = find(id)
-  if (!service) notFound()
-
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    serviceType: service.seoTitle || service.title,
-    description: service.seoDescription || service.tagline,
-    url: `${SITE.url}/services/${service.id}`,
-    provider: {
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
-      name: SITE.brand,
-      url: `${SITE.url}/`,
-    },
-  }
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <ServiceRoute id={id} />
-    </>
-  )
+  if (!find(id)) notFound()
+  return <ServiceRoute id={id} />
 }

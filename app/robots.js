@@ -1,9 +1,4 @@
-import { SITE } from '../config.js';
-
+import { absoluteUrl } from '../lib/seo.js'
 export default function robots() {
-  return {
-    rules: [{ userAgent: '*', allow: '/' }],
-    host: SITE.url,
-    sitemap: `${SITE.url}/sitemap.xml`,
-  };
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: absoluteUrl('/sitemap.xml') }
 }
