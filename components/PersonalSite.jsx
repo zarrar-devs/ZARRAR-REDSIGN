@@ -71,10 +71,10 @@ export default function PersonalSite({ s, ready }) {
         ))}
         <div className="ps-hero-in">
           <h1>
-            <span className="ps-line">No website</span>{' '}
+            <span className="ps-line">No website</span>
             <span className="ps-line">kills your credibility.</span>
           </h1>
-          <p>Founders, CEOs and authors: people search your name before they reply. Give them something worth finding.</p>
+          <p>Personal websites for founders, CEOs and authors. People search your name before they reply. Give them something worth finding.</p>
           <NameSearch you={you} setYou={setYou} />
           <div className="ps-actions">
             <a className="ps-btn" href={SITE.cta.href} target="_blank" rel="noreferrer">{SITE.cta.label}</a>

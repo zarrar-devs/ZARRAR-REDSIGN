@@ -99,7 +99,6 @@ body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opa
 .hl[data-intro] .tiles .tile[data-state=in]{transition-delay:.85s}
 .pmeasure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap}
 .pmeasure span{display:inline-block}
-.pmeasure span::before{content:attr(data-t)}
 
 /* app-style tiles */
 .tile{position:relative;display:grid;place-items:center;border-radius:22%;overflow:hidden;

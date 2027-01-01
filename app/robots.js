@@ -1,5 +1,9 @@
-import { abs } from '../lib/seo.js'
+import { SITE } from '../config.js';
 
 export default function robots() {
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: abs('/sitemap.xml') }
+  return {
+    rules: [{ userAgent: '*', allow: '/' }],
+    host: SITE.url,
+    sitemap: `${SITE.url}/sitemap.xml`,
+  };
 }

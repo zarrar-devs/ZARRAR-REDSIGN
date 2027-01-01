@@ -3,11 +3,13 @@
    Component files ko haath lagane ki zaroorat nahi.
    ════════════════════════════════════════════════════════════ */
 
+const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/sierrah-ashton-857148456/'
+
 export const SITE = {
   brand: 'ZARRAR',
-  url: 'https://zarrar.co', // canonical, sitemap aur share links isi domain se bante hain
+  url: 'https://zarrar.co', // Canonical production origin (non-www); www permanently redirects here.
   year: new Date().getFullYear(),
-  email: 'luna@zarrar.co',
+  email: 'luna@zarrar.co', // Existing inbox retained until the replacement public email is confirmed.
   form: 'https://formspree.io/f/mjyrpdoo', // ← contact form
   cta: { label: 'Talk to an expert', href: '#talk' }, // '#talk' = popup form (ExpertModal)
 }
@@ -27,7 +29,7 @@ export const HEADLINE = {
 /* Social links — href khali ('') ho to icon / card website par nahi dikhta.
    Instagram ya X ka link milte hi yahan paste kar do, khud nazar aa jayega. */
 export const SOCIALS = [
-  { name: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/luna-ray-69b680458/' },
+  { name: 'linkedin', label: 'LinkedIn', href: FOUNDER_LINKEDIN },
   { name: 'instagram', label: 'Instagram', href: '' },
   { name: 'x', label: 'X', href: '' },
   { name: 'mail', label: 'Email', href: `mailto:${SITE.email}` },
@@ -59,26 +61,25 @@ export const WORK = [
 ]
 
 /* ════════════════════════════════════════════════════════════
-   ABOUT page (/about) — founder ka vision.
-   ⚠ SAARA TEXT DRAFT HAI, founder ki taraf se "I" mein likha gaya hai.
-     Live karne se pehle Luna khud parhe aur apne alfaaz mein theek kare.
+   ABOUT page (/about) — ZARRAR's purpose and founder profile.
+   Keep factual founder statements accurate and approved before publication.
    Bari headline FOUNDER.statement se aati hai.
    ════════════════════════════════════════════════════════════ */
 export const ABOUT = {
   story: {
-    title: 'Why I started ZARRAR',
+    title: 'Why ZARRAR exists',
     lead: 'The best person for the job is not always the one who gets the call.',
     search: 'who can help me with this?',
     note: 'An example, not a real search.',
     chapters: [
-      { t: 'What I kept seeing', d: 'Some of the best people in their field are the hardest to find. Search their name and you get an old profile, or nothing at all. Meanwhile, someone with half the experience and a clearer website gets the call.' },
-      { t: 'Why it bothered me', d: 'I do not think that is fair. Years of careful work should count for more than who posts the loudest. The skill is already there. What is missing is a way to see it.' },
-      { t: 'What I built', d: 'ZARRAR takes what you have actually done and puts it where the right people can see it: a website that tells your story, a LinkedIn profile that says who you help, and emails that start a conversation.' },
+      { t: 'What we kept seeing', d: 'Some of the strongest professionals are difficult to find online. A quick search can show an outdated profile or scattered links, while a clear digital presence helps people understand who they are and what they do.' },
+      { t: 'Why it matters', d: 'Experience and ability should be visible before someone makes a decision. A clear website, a credible LinkedIn presence and relevant outreach help the right people understand the value behind the work.' },
+      { t: 'What ZARRAR builds', d: 'ZARRAR brings a founder’s story, proof and offer together through personal websites, LinkedIn management and targeted B2B outreach, so the right audience has a clearer way to discover and contact them.' },
     ],
-    promise: 'I do not want to make anyone look bigger than they are. I want them to be seen at their real size.',
+    promise: 'The goal is not to make anyone look bigger than they are. It is to make their real work easier to see.',
   },
-  connectTitle: 'Talk to me directly',
-  visionTitle: 'My vision',
+  connectTitle: 'Connect with the founder',
+  visionTitle: 'Our vision',
   vision: 'A market where good work decides who gets chosen, not who shouts the loudest.',
   goals: [
     { t: 'Easy to find', d: 'When someone searches your name or your skill, you are there, and what they see is yours.' },
@@ -92,27 +93,25 @@ export const ABOUT = {
 
 /* ════════════════════════════════════════════════════════════
    FOUNDER section — pinned scroll story (laal gola + portrait).
-   photo  : `public/founder.jpg` (+ optional founder.webp) — ABHI YE TEMPLATE KI PHOTO HAI, apni lagao.
-   cutout : background-hata portrait (transparent webp/png), `public/founder-cutout.webp`.
-            Ye ho to portrait gole ke saamne khara hota hai aur bara shabd uske peeche se guzarta hai.
-            Nahi hai (khali chhodo) to normal photo gol-kone wale card mein dikhti hai.
-            Apni photo se banane ke liye: `python scripts/make-cutout.py apni-photo.jpg` (README dekho).
-   statement : ek line. `hide` wala lafz pehle kale bar ke neeche chhupa hota hai, scroll par khulta hai.
-   giant  : peeche ka bara shabd (khali = role).
+   Portrait files stay empty until an authentic, founder-approved photo is supplied.
+   The current UI uses initials rather than a stock image.
+   statement : ek line. `hide` wala lafz scroll par khulta hai.
+   giant      : portrait ke peeche ka bara shabd (khali = role).
    ════════════════════════════════════════════════════════════ */
 export const FOUNDER = {
-  name: 'Luna Ray',
+  name: 'Sierrah Ashton',
+  linkedin: FOUNDER_LINKEDIN,
   role: 'Founder',
   kicker: 'Meet the founder',
-  photo: '/founder.jpg',
-  photoWebp: '/founder.webp',
-  cutout: '/founder-cutout.webp',
-  alt: 'Portrait of Luna Ray, founder',
+  photo: '',
+  photoWebp: '',
+  cutout: '',
+  alt: 'Portrait of Sierrah Ashton, founder of ZARRAR',
   giant: 'Founder',
   statement: 'Good work should never stay hidden.',
   hide: 'hidden.',
-  /* ⚠ DRAFT — apni bio / facts likho */
-  bio: 'I help founders and experts become easy to find, easy to trust and easy to choose, with a sharp website, a profile that sells and outreach that starts real conversations.',
+  /* Brand-led summary; avoid attributing unverified personal history to the founder. */
+  bio: 'ZARRAR helps founders and experts become easier to find, trust and choose through a focused personal website, a stronger LinkedIn presence and targeted outreach.',
   facts: [
     { k: 'Focus', v: 'Websites, LinkedIn, outreach' },
     { k: 'Best for', v: 'Founders and experts' },
@@ -120,9 +119,7 @@ export const FOUNDER = {
 }
 
 /* ════════════════════════════════════════════════════════════
-   REVIEWS — "What people say". Har review ek stacked card hai.
-   ⚠ Neeche ke saare naam / quotes PLACEHOLDER hain — site live karne se pehle
-     apne asli clients ke reviews (unki ijazat se) daalo. Average score bhi inhi se banta hai.
+   REVIEWS — add only genuine client feedback with permission.
 
    quote   : chhoti, bold line (1 jumla best)
    text    : optional, quote ke neeche supporting 1–2 jumle (khali chhod sakte ho)
@@ -136,57 +133,7 @@ export const REVIEWS = {
   kicker: 'Reviews',
   title: ['Kind', 'words'],
   sub: 'Short notes from founders and experts we have built for.',
-  items: [
-    {
-      tone: 'ink',
-      name: 'Amelia Hart',
-      role: 'Founder',
-      company: 'Hart & Rowe Advisory',
-      project: 'Brand website',
-      rating: 5,
-      quote: 'The new site is live, and it finally feels like us.',
-      text: 'Every template made us look like someone else. This one reads like a conversation with us.',
-    },
-    {
-      tone: 'paper',
-      name: 'Daniel Okafor',
-      role: 'Independent consultant',
-      company: 'Okafor Studio',
-      project: 'Portfolio website',
-      rating: 5,
-      quote: 'It does the introducing for me now.',
-      text: 'Opened it on my phone first, then on my laptop. Both feel considered, nothing is rushed or crowded.',
-    },
-    {
-      tone: 'red',
-      name: 'Priya Menon',
-      role: 'Head of Growth',
-      company: 'Northfield',
-      project: 'Expert website',
-      rating: 5,
-      quote: 'They understood our story before we had written a single word.',
-    },
-    {
-      tone: 'sand',
-      name: 'Omar Siddiqui',
-      role: 'Founder',
-      company: 'Studio Noor',
-      project: 'Portfolio website',
-      rating: 5,
-      quote: 'A site that moves the way we talk about our work.',
-      text: 'Clear process and calm communication. I would recommend ZARRAR to any founder who wants to be found and trusted.',
-    },
-    {
-      tone: 'ink',
-      name: 'Sara Lindqvist',
-      role: 'Podcast host',
-      company: 'Slow Signal',
-      project: 'Show website',
-      rating: 5,
-      quote: 'Fast, quiet and easy for listeners to navigate.',
-      text: 'Everything arrived exactly as promised. Already planning what we build next.',
-    },
-  ],
+  items: [], // Hidden until genuine client-approved testimonials are added.
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -207,14 +154,13 @@ export const SERVICES = {
     {
       id: 'linkedin',
       title: 'LinkedIn growth',
+      seoTitle: 'LinkedIn Management for Founders and Experts',
+      seoDescription: 'Build a stronger LinkedIn presence with profile positioning, consistent content, thoughtful engagement and clear reporting from ZARRAR.',
       tagline: 'A profile and presence that builds authority.',
-      ogImage: '/og-linkedin.jpg', // WhatsApp / LinkedIn preview image (1200x630)
-      seoTitle: 'LinkedIn growth for founders and experts', // sirf Google / link preview
-      seoDescription: 'We rewrite your LinkedIn profile, turn your experience into posts you approve and start conversations with people who can hire you.',
       outcome: 'Authority',
       art: 'linkedin',
       img: '/services/lead-generation.webp', // hover image (3:2, 1080x720)
-      intro: 'People look you up before they reply. We make your value obvious on your profile, then keep you in front of the right people with posts and conversations that sound like you.',
+      intro: 'On LinkedIn, people look you up before they reply. We make your value obvious on your profile, then keep you in front of the right people with posts and conversations that sound like you.',
       items: [
         { t: 'A profile that makes your case', d: 'Every part answers one question: why you?' },
         { t: 'Your experience, turned into posts', d: 'A month of posts and carousels from your own stories, written the way you talk.' },
@@ -231,8 +177,8 @@ export const SERVICES = {
       id: 'portfolio',
       title: 'Personal website',
       ogImage: '/og-personal.jpg', // WhatsApp / LinkedIn preview image (1200x630)
-      seoTitle: 'Personal websites for founders, CEOs and authors', // link share karne par ye dikhta hai
-      seoDescription: 'Your story, your work and your proof in one place. See the sites we built and how a website builds trust.',
+      seoTitle: 'Personal Website Design for Founders, CEOs and Experts',
+      seoDescription: 'Get a custom personal website that brings your story, experience and proof together and gives visitors a clear way to contact you.',
       tagline: 'A website that introduces you before you do.',
       outcome: 'Digital footprint',
       art: 'portfolio',
@@ -253,10 +199,9 @@ export const SERVICES = {
     {
       id: 'outreach',
       title: 'Cold outreach',
+      seoTitle: 'B2B Lead Generation and Cold Email Outreach',
+      seoDescription: 'Reach relevant decision-makers with researched prospects, verified business contacts and personalised cold email outreach managed by ZARRAR.',
       tagline: 'Targeted outreach that starts real conversations.',
-      ogImage: '/og-outreach.jpg', // WhatsApp / LinkedIn preview image (1200x630)
-      seoTitle: 'Cold email outreach for coaches and consultants', // sirf Google / link preview
-      seoDescription: 'We research the people who can hire you, verify their emails and write short cold emails you approve, then handle replies until they become calls.',
       outcome: 'Client pipeline',
       art: 'outreach',
       img: '/services/cold-email.webp', // hover image (3:2, 1080x720)

@@ -151,7 +151,8 @@ export default function Founder() {
   /* ───────── halka mouse parallax (sirf portrait, sirf mouse) ───────── */
   useEffect(() => {
     if (reduce || !matchMedia('(hover:hover) and (pointer:fine)').matches) return
-    const img = root.current.querySelector('.fd-img')
+    const img = root.current?.querySelector('.fd-img')
+    if (!img) return
     const xTo = gsap.quickTo(img, 'x', { duration: 1, ease: 'power3' })
     const yTo = gsap.quickTo(img, 'y', { duration: 1, ease: 'power3' })
     const move = (e) => { xTo((e.clientX / innerWidth - 0.5) * -14); yTo((e.clientY / innerHeight - 0.5) * -8) }
@@ -184,11 +185,15 @@ export default function Founder() {
 
         <figure className="fd-person">
           <div className="fd-rise">
-            <picture>
-              {!cutout && FOUNDER.photoWebp && <source srcSet={FOUNDER.photoWebp} type="image/webp" />}
-              <img className="fd-img" src={cutout || FOUNDER.photo} alt={FOUNDER.alt}
-                width={cutout ? 810 : 1254} height={cutout ? 833 : 1254} loading="eager" decoding="async" />
-            </picture>
+            {cutout || FOUNDER.photo || FOUNDER.photoWebp ? (
+              <picture>
+                {!cutout && FOUNDER.photoWebp && <source srcSet={FOUNDER.photoWebp} type="image/webp" />}
+                <img className="fd-img" src={cutout || FOUNDER.photo} alt={FOUNDER.alt}
+                  width={cutout ? 810 : 1254} height={cutout ? 833 : 1254} loading="eager" decoding="async" />
+              </picture>
+            ) : (
+              <div className="fd-monogram" role="img" aria-label={`Initials SA, representing ${FOUNDER.name}`}>SA</div>
+            )}
           </div>
           <div className="fd-badge" aria-hidden="true">
             <svg className="fd-ring" viewBox="0 0 120 120">
@@ -215,7 +220,7 @@ export default function Founder() {
         <div className="fd-copy">
           <p className="fd-line fd-title"><span>Founder of {SITE.brand}</span></p>
           <h2 className="fd-name" id="founder-name">
-            {FOUNDER.name.split(' ').map((w, i) => <span className="fd-line" key={i}><span>{w}{' '}</span></span>)}
+            {FOUNDER.name.split(' ').map((w, i) => <span className="fd-line" key={i}><span>{w}</span></span>)}
           </h2>
           <p className="fd-bio">{FOUNDER.bio}</p>
           <dl className="fd-facts">

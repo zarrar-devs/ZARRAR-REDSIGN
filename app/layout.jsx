@@ -18,42 +18,99 @@ import '../styles/canvas.css'
 import '../components/Loader/Loader.css'
 import '../styles/mobile.css'
 import Shell from '../components/Shell.jsx'
-import JsonLd from '../components/JsonLd.jsx'
-import { FOUNDER, SITE, SOCIALS } from '../config.js'
-import { abs, pageMeta } from '../lib/seo.js'
+import { FOUNDER, SITE } from '../config.js'
 
-const title = 'ZARRAR — We build your digital footprint, client pipeline and authority'
-const description = 'ZARRAR builds websites that make founders and experts easy to find, easy to trust and easy to choose.'
+const description = 'Build credibility and grow your pipeline with a personal website, LinkedIn management and targeted B2B lead generation from ZARRAR.'
+
 export const metadata = {
   metadataBase: new URL(SITE.url),
+  title: {
+    default: `Personal Websites, LinkedIn & Lead Generation | ${SITE.brand}`,
+    template: `%s | ${SITE.brand}`,
+  },
+  description,
   applicationName: SITE.brand,
-  ...pageMeta({ title, shareTitle: 'ZARRAR — Websites that get you chosen', description, path: '/' }),
-  alternates: undefined, // canonical har page khud deta hai (404 par nahi chahiye)
-  robots: undefined, // 404 par Next khud noindex lagata hai
+  category: 'Business services',
+  openGraph: {
+    type: 'website',
+    locale: 'en_GB',
+    siteName: SITE.brand,
+    title: `Personal Websites, LinkedIn & Lead Generation | ${SITE.brand}`,
+    description,
+    url: `${SITE.url}/`,
+    images: [{ url: '/og-personal.jpg', width: 1200, height: 630, alt: 'ZARRAR personal website design and digital presence services' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Personal Websites, LinkedIn & Lead Generation | ${SITE.brand}`,
+    description,
+    images: ['/og-personal.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  icons: {
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070707'/%3E%3Cpath d='M18 20h28v5L26 41h20v5H18v-5l20-16H18z' fill='%23fff'/%3E%3Ccircle cx='48' cy='47' r='4' fill='%23e5131d'/%3E%3C/svg%3E",
+  },
 }
 
-const orgId = abs('/#organization')
-const schema = {
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#070707',
+}
+
+const organizationSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization', '@id': orgId, name: SITE.brand, url: abs('/'), logo: abs('/icon-512.png'),
-      email: SITE.email, description,
-      founder: { '@id': abs('/about#founder') },
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.brand,
+      url: `${SITE.url}/`,
+      description,
+      founder: { '@id': `${SITE.url}/about#founder` },
     },
-    { '@type': 'Person', '@id': abs('/about#founder'), name: FOUNDER.name, jobTitle: FOUNDER.role, url: abs('/about'), sameAs: SOCIALS.filter((x) => x.name === 'linkedin' && x.href).map((x) => x.href), worksFor: { '@id': orgId } },
-    { '@type': 'WebSite', '@id': abs('/#website'), name: SITE.brand, alternateName: 'zarrar.co', url: abs('/'), inLanguage: 'en', publisher: { '@id': orgId } },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/about#founder`,
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.role,
+      url: `${SITE.url}/about`,
+      sameAs: [FOUNDER.linkedin],
+      worksFor: { '@id': `${SITE.url}/#organization` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      name: SITE.brand,
+      url: `${SITE.url}/`,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
   ],
 }
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#070707' }
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="is-loading" suppressHydrationWarning>
       <head>
         <style>{'html.is-loading,html.is-loading body{background:#070707}'}</style>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
       </head>
-      <body><JsonLd data={schema} /><Shell>{children}</Shell></body>
+      <body><Shell>{children}</Shell></body>
     </html>
   )
 }

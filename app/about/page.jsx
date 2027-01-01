@@ -1,18 +1,58 @@
 import AboutPage from '../../components/AboutPage.jsx'
-import JsonLd from '../../components/JsonLd.jsx'
-import { abs, breadcrumbs, pageMeta } from '../../lib/seo.js'
-import { FOUNDER } from '../../config.js'
 import '../../styles/about.css'
+import { FOUNDER, SITE } from '../../config.js'
 
-export const metadata = pageMeta({
-  title: 'About and founder’s vision — ZARRAR',
-  description: 'Why Luna Ray started ZARRAR and where it is going: a market where good work decides who gets chosen, not who shouts the loudest.',
-  path: '/about',
-  image: '/og-about.jpg',
-})
+const title = 'About ZARRAR | Sierrah Ashton, Founder'
+const description = 'Meet Sierrah Ashton, founder of ZARRAR, and learn how we help experts build their digital presence, authority and client pipeline.'
+const founderUrl = FOUNDER.linkedin
 
-const profile = {
-  '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'),
-  mainEntity: { '@type': 'Person', '@id': abs('/about#founder'), name: FOUNDER.name },
+export const metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: `${SITE.url}/about` },
+  openGraph: {
+    type: 'website',
+    siteName: 'ZARRAR',
+    locale: 'en_GB',
+    title: `${title} | ZARRAR`,
+    description,
+    url: `${SITE.url}/about`,
+    images: [{ url: '/og-personal.jpg', width: 1200, height: 630, alt: 'ZARRAR and its founder' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${title} | ZARRAR`,
+    description,
+    images: ['/og-personal.jpg'],
+  },
 }
-export default function Page() { return <><JsonLd data={[profile, breadcrumbs(['About', '/about'])]} /><AboutPage /></> }
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: `${SITE.url}/about`,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${SITE.url}/about#founder`,
+    name: FOUNDER.name,
+    jobTitle: FOUNDER.role,
+    url: `${SITE.url}/about`,
+    sameAs: [founderUrl],
+    worksFor: { '@id': `${SITE.url}/#organization` },
+  },
+  about: { '@id': `${SITE.url}/#organization` },
+}
+
+export default function Page() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
+      <AboutPage />
+    </>
+  )
+}

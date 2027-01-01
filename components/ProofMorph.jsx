@@ -88,11 +88,11 @@ export default function ProofMorph({ name, still }) {
     return (
       <div className="pm pm-is-still">
         <div className="pm-panel">
-          <h3><small>Without a website</small>{' '}{BEFORE}</h3>
+          <h3><small>Without a website</small>{BEFORE}</h3>
           {MORPH.map((m) => <div className="pm-slot" key={m.junk}><div className="pm-card"><Junk m={m} name={name} /></div></div>)}
         </div>
         <div className="pm-panel">
-          <h3><small>With your website</small>{' '}{AFTER}</h3>
+          <h3><small>With your website</small>{AFTER}</h3>
           {MORPH.map((m, i) => <div className="pm-slot" key={m.title}><div className="pm-card"><Site m={m} i={i} name={name} /></div></div>)}
         </div>
       </div>
@@ -104,8 +104,8 @@ export default function ProofMorph({ name, still }) {
       <div className="pm-stage">
         <i className="pm-glow" aria-hidden="true" />
         <div className="pm-head">
-          <h3 className="pm-before"><small>Without a website</small>{' '}{BEFORE}</h3>
-          <h3 className="pm-after"><small>With your website</small>{' '}{AFTER}</h3>
+          <h3 className="pm-before"><small>Without a website</small>{BEFORE}</h3>
+          <h3 className="pm-after"><small>With your website</small>{AFTER}</h3>
         </div>
         <div className="pm-search"><Search /><span>{name}</span></div>
         <div className="pm-canvas">

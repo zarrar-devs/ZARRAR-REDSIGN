@@ -142,3 +142,8 @@
 @media (prefers-reduced-motion:reduce){
   .ab-flow ol>li{opacity:1}
 }
+
+/* Founder initials are used until the real founder portrait is supplied. */
+.ab-disc-monogram{display:grid;place-items:center;background:linear-gradient(145deg,#e5131d,#8f0c13 72%,#59080d);color:#fff}
+.ab-disc-monogram span{font-family:'Bricolage Grotesque Variable',var(--sans);font-weight:700;font-size:clamp(72px,12vw,150px);letter-spacing:-.09em}
+.ab-in .ab-founder-monogram{display:grid;place-items:center;width:112px;height:112px;margin:-56px 0 0 28px;border-radius:50%;border:5px solid #fff;background:linear-gradient(145deg,#e5131d,#8f0c13 72%,#59080d);color:#fff;font-family:'Bricolage Grotesque Variable',var(--sans);font-size:36px;font-weight:700;letter-spacing:-.08em}

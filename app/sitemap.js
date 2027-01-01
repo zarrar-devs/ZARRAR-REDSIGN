@@ -1,6 +1,12 @@
-import { SERVICES } from '../config.js'
-import { abs } from '../lib/seo.js'
+import { SERVICES, SITE } from '../config.js';
 
+// Only canonical, indexable URLs belong in this sitemap.
 export default function sitemap() {
-  return ['/', '/about', ...SERVICES.items.map((s) => `/services/${s.id}`)].map((p) => ({ url: abs(p) }))
+  return [
+    { url: `${SITE.url}/` },
+    { url: `${SITE.url}/about` },
+    ...SERVICES.items.map((service) => ({
+      url: `${SITE.url}/services/${service.id}`,
+    })),
+  ];
 }

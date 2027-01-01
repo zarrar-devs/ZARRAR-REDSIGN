@@ -25,7 +25,7 @@ export default function AboutConnect() {
         {linkedin && (
           <div className="ab-card ab-in">
             <div className="ab-cover"><Social name="linkedin" /></div>
-            <img src={FOUNDER.cutout || FOUNDER.photo} alt="" />
+            <div className="ab-founder-monogram" aria-hidden="true">SA</div>
             <h3>{FOUNDER.name}</h3>
             <p>{FOUNDER.role}, {SITE.brand}</p>
             <a href={linkedin} target="_blank" rel="noreferrer">View my LinkedIn</a>
